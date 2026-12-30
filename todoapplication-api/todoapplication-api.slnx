@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Sql Connection/Transaction.SQLConnection.csproj" />
+  <Project Path="todoapplication-api/todoapplication-api.csproj" />
+</Solution>
