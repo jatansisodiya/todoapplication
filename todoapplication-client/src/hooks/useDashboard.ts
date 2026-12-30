@@ -4,7 +4,7 @@ import type { Todo } from '../interfaces/Todo';
 import { todoService } from '../services/todoService';
 import { useDebounce } from './useDebounce';
 
-const ITEMS_PER_PAGE = 10;
+const ITEMS_PER_PAGE = 5;
 const DEBOUNCE_DELAY_MS = 500;
 
 export interface DashboardFeedback {
@@ -99,7 +99,7 @@ export function useDashboard() {
 
   const filteredTodos = useMemo(() => {
     const query = debouncedSearchTerm.trim().toLowerCase();
-    if (!query) {
+    if (query.length <= 2) {
       return todos;
     }
     return todos.filter((todo) => todo.title.toLowerCase().includes(query));
